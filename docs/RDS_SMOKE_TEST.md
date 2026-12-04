@@ -19,6 +19,8 @@ The separate presentation rehearsal does restart the application process. Its ex
 
 ## Before running
 
+The local RDS connection uses the `project_0` schema in the `postgres` database through `currentSchema=project_0` in `.env`'s JDBC URL. This schema contains this project's three tables and `bank_add_joint_owner` procedure. Existing `public` and `project_1` data is separate. For a new environment, create `project_0` first, then run both setup scripts with `SET search_path TO project_0;` in the same SQL session.
+
 1. Use JDK 11 or newer for Java source-file launching. The project has been verified on JDK 25.0.2.
 2. Start from the project root, where `.env`, `scripts`, and `src` are located. The script resolves its files relative to that working directory.
 3. Configure `DB_URL`, `DB_USERNAME`, and `DB_PASSWORD` in the required `.env` file as described in the [project setup instructions](../README.md).
